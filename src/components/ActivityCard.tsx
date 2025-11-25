@@ -4,7 +4,6 @@ import {
   draggable,
   dropTargetForElements,
 } from '@atlaskit/pragmatic-drag-and-drop/element/adapter'
-import type { CalculatedActivity } from '../utils/timeCalcs'
 import { formatTime, formatDuration } from '../utils/timeCalcs'
 
 interface ActivityCardProps {

@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import type { Plan } from '@/types'
+import { formatTime } from '@/utils/timeCalcs'
 
 export default function PlanCard({ plan }: { plan: Plan }) {
   return (
@@ -29,10 +30,10 @@ export default function PlanCard({ plan }: { plan: Plan }) {
       {/* Footer: Activity count and start time */}
       <div className="flex items-center text-sm text-gray-500">
         <span>{plan.activities.length} activities</span>
-        {plan.activities.length > 0 && plan.activities[0].startTime && (
+        {plan.activities.length > 0 && plan.startTime && (
           <>
             <span className="mx-2">•</span>
-            <span>Starts {plan.activities[0].startTime}</span>
+            <span>Starts {formatTime(plan.startTime)}</span>
           </>
         )}
       </div>

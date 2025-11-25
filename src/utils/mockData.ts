@@ -6,13 +6,13 @@ export const mockPlans: Plan[] = [
     id: '1',
     title: 'Pizza Tasting',
     date: '2025-10-31',
+    startTime: '18:00', // NEW: Plan start time
     description: "We're tasting the best pizza across all 5 boroughs!",
     activities: [
       {
         id: '1',
         name: "Joe's Pizza",
-        startTime: '18:00',
-        endTime: '19:00',
+        duration: 60, // NEW: Changed from startTime/endTime to duration (in minutes)
         location: '7 Carmine St, Manhattan',
         type: 'dining',
         description: 'Classic NYC slice',
@@ -20,7 +20,7 @@ export const mockPlans: Plan[] = [
       {
         id: '2',
         name: 'Lucali',
-        startTime: '20:00',
+        duration: 120, // NEW: 2 hours in minutes
         location: '575 Henry St, Brooklyn',
         type: 'dining',
       },
@@ -35,10 +35,10 @@ export const initializeMockData = () => {
   console.log('Initializing mock data...')
   if (
     typeof window !== 'undefined' &&
-    !localStorage.getItem('escapades_plans')
+    !localStorage.getItem('escapades_plans_mock')
   ) {
     console.log('Setting mock data...')
-    localStorage.setItem('escapades_plans', JSON.stringify(mockPlans))
-    console.log('Storage: ', localStorage.getItem('escapades_plans'))
+    localStorage.setItem('escapades_plans_mock', JSON.stringify(mockPlans))
+    console.log('Storage: ', localStorage.getItem('escapades_plans_mock'))
   }
 }
